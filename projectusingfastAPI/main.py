@@ -79,15 +79,16 @@ def order_and_checkout(checkout : Checkout):
       else:
             order_id = maxorderid[0] + 1
       
+      itemids = [item[1] for item in cartitems]
+      placeholders = ",".join(["%s"] * len(itemids))
+      db_cursor.execute(f"SELECT id,name,price FROM menu WHERE id IN ({placeholders})", tuple(itemids))
+      menu_lookup = {row[0] : (row[1], row[2]) for row in db_cursor.fetchall()}
+
       values = []
       for item in cartitems:
             itemid = item[1]
             quantity = item[2]
-            
-            db_cursor.execute("SELECT name,price FROM menu WHERE id = %s", (itemid,))
-            nameprice = db_cursor.fetchone()
-            itemname = nameprice[0]
-            itemprice = nameprice[1]
+            itemname, itemprice = menu_lookup[itemid]
 
             values.append(
                   (
