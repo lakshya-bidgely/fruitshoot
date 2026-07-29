@@ -50,6 +50,8 @@ else:
     current_name = name1
     current_num = number1
 
+catalogue = None
+
 while True:
     print('''Welcome to the FruitShoot, your online fruit store!
     Click 1 to view the catalogue 
@@ -61,8 +63,9 @@ while True:
 
 
     if choice1 == "1":
-        db_cursor.execute("SELECT * FROM menu;")
-        catalogue = db_cursor.fetchall()
+        if catalogue is None:
+            db_cursor.execute("SELECT * FROM menu;")
+            catalogue = db_cursor.fetchall()
         for i in catalogue:
             print(i)
 
@@ -81,8 +84,7 @@ Press '5' to buy Mangoes\n''')
         else:
             for i in range(1,6):
                 if i == int(inp):
-                    db_cursor.execute("SELECT * FROM menu WHERE id = %s;", (i,))
-                    fruitincart = db_cursor.fetchone()
+                    fruitincart = next(row for row in catalogue if row[0] == i)
                     print(f"You are adding {fruitincart[1]} to your cart. How many kgs would you like?")
                     qty = int(input())
                     item = Item(fruitincart[1], fruitincart[2], qty)

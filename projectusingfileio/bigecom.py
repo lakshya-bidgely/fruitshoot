@@ -51,6 +51,8 @@ else:
     current_name = name
     current_num = number
 
+menu = pd.read_csv("menu.csv", index_col = "Index")
+
 while on:
     print('''Welcome to the FruitShoot, your online fruit store!
     Click 1 to view the catalogue 
@@ -62,7 +64,6 @@ while on:
 
 
     if choice1 == "1":
-        menu = pd.read_csv("menu.csv", index_col = "Index")
         print(menu)
 
         print("-------------------------------------------------------------------------------------------------------------------")
