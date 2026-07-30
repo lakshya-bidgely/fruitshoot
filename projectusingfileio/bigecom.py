@@ -19,6 +19,8 @@ class Cart:
 
 c1 = Cart()
 
+menu = pd.read_csv("menu.csv", index_col = "Index")
+
 on = False
 
 login1 = input("Welcome! Please login by entering your number before proceeding: ")
@@ -62,7 +64,6 @@ while on:
 
 
     if choice1 == "1":
-        menu = pd.read_csv("menu.csv", index_col = "Index")
         print(menu)
 
         print("-------------------------------------------------------------------------------------------------------------------")
