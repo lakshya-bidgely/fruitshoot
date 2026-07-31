@@ -35,6 +35,14 @@ p5 = Product("Mango", 100)
 c1 = Cart()
 orders = []
 
+menu = {
+    "1" : [p1.name, f"Rs.{p1.cost}/kg"],
+    "2" : [p2.name, f"Rs.{p2.cost}/kg"],
+    "3" : [p3.name, f"Rs.{p3.cost}/kg"],
+    "4" : [p4.name, f"Rs.{p4.cost}/kg"],
+    "5" : [p5.name, f"Rs.{p5.cost}/kg"]
+    }
+
 while True:
     print('''Welcome to the FruitShoot, your online fruit store!
     Click 1 to view the catalogue 
@@ -46,13 +54,6 @@ while True:
 
 
     if choice1 == "1":
-        menu = {
-            "1" : [p1.name, f"Rs.{p1.cost}/kg"],
-            "2" : [p2.name, f"Rs.{p2.cost}/kg"],
-            "3" : [p3.name, f"Rs.{p3.cost}/kg"],
-            "4" : [p4.name, f"Rs.{p4.cost}/kg"],
-            "5" : [p5.name, f"Rs.{p5.cost}/kg"]
-            }
         print(menu)
 
         print("-------------------------------------------------------------------------------------------------------------------")
